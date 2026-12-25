@@ -2,544 +2,1214 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <title>7266</title>
-
-  <!-- Icon & tên ngoài màn hình chính (iOS / Android) -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="7266" />
   <meta name="application-name" content="7266" />
-  <meta name="theme-color" content="#0066cc" />
-  <link rel="apple-touch-icon" href="7266.png" />
-  <link rel="icon" type="image/png" href="7266.png" />
-
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./7266.png" />
+  <link rel="icon" type="image/png" href="./7266.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
     :root {
-      --primary: #0066cc;
-      --primary-dark: #004c99;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1a1f2c;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #16a34a;
-      --danger: #dc2626;
-      --radius: 14px;
+      color-scheme: dark;
+      --bg-page: #0b1220;
+      --bg-header: rgba(11, 18, 32, 0.95);
+      --bg-card: #131d31;
+      --bg-subtle: #0e1627;
+      --bg-input: #0e1627;
+      --border: #25344c;
+      --border-strong: #374a67;
+      --text-strong: #eef2f7;
+      --text-main: #dbe4f0;
+      --text-sub: #9fb0c7;
+      --text-muted: #7f92ad;
+      --progress-track: #1f2d44;
+      --progress-fill: #10b981;
+
+      --btn-primary-bg: #1d4ed8;
+      --btn-primary-hover: #1e40af;
+      --btn-primary-text: #f8fafc;
+      --btn-primary-border: #2563eb;
+
+      --btn-line-bg: #15803d;
+      --btn-line-hover: #166534;
+      --btn-line-text: #f8fafc;
+
+      --btn-sheet-bg: #0f766e;
+      --btn-sheet-hover: #115e59;
+      --btn-sheet-text: #f8fafc;
+
+      --btn-scan-bg: #1e3a5f;
+      --btn-scan-hover: #254773;
+      --btn-scan-text: #bae6fd;
+      --btn-scan-border: #2d5585;
+
+      --btn-sec-bg: #1d2a40;
+      --btn-sec-hover: #283854;
+      --btn-sec-text: #dbe4f0;
+      --btn-sec-border: #334663;
+
+      --btn-danger-bg: rgba(190, 18, 60, 0.22);
+      --btn-danger-text: #fda4af;
+      --btn-danger-border: rgba(244, 63, 94, 0.35);
+
+      --btn-theme-bg: #26344a;
+      --btn-theme-hover: #31425c;
+      --btn-theme-text: #fde68a;
+      --btn-theme-border: #3e516d;
+
+      --badge-done-bg: rgba(16, 185, 129, 0.16);
+      --badge-done-text: #6ee7b7;
+      --badge-done-border: rgba(52, 211, 153, 0.32);
+
+      --badge-wait-bg: rgba(217, 119, 6, 0.16);
+      --badge-wait-text: #fcd34d;
+      --badge-wait-border: rgba(251, 191, 36, 0.30);
+
+      --badge-cat-bg: rgba(59, 130, 246, 0.15);
+      --badge-cat-text: #93c5fd;
+
+      --chip-bg: #1c2940;
+      --chip-text: #cbd5e1;
+      --link-color: #7dd3fc;
+      --line-accent: #4ade80;
+      --focus-ring: #3b82f6;
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25);
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body.light {
+      color-scheme: light;
+      --bg-page: #dce3ed;
+      --bg-header: rgba(225, 232, 242, 0.96);
+      --bg-card: #f4f6fa;
+      --bg-subtle: #e7ecf4;
+      --bg-input: #edf1f7;
+      --border: #bec9d8;
+      --border-strong: #8fa0b7;
+      --text-strong: #0f172a;
+      --text-main: #1e293b;
+      --text-sub: #415066;
+      --text-muted: #526278;
+      --progress-track: #c9d4e3;
+      --progress-fill: #15803d;
+
+      --btn-primary-bg: #1e3a8a;
+      --btn-primary-hover: #172554;
+      --btn-primary-text: #f8fafc;
+      --btn-primary-border: #1e3a8a;
+
+      --btn-line-bg: #166534;
+      --btn-line-hover: #14532d;
+      --btn-line-text: #f8fafc;
+
+      --btn-sheet-bg: #115e59;
+      --btn-sheet-hover: #134e4a;
+      --btn-sheet-text: #f8fafc;
+
+      --btn-scan-bg: #dbeafe;
+      --btn-scan-hover: #c5ddfc;
+      --btn-scan-text: #1e3a8a;
+      --btn-scan-border: #8fb4eb;
+
+      --btn-sec-bg: #e2e8f2;
+      --btn-sec-hover: #d1dceb;
+      --btn-sec-text: #0f172a;
+      --btn-sec-border: #9aaac0;
+
+      --btn-danger-bg: #ffe4e6;
+      --btn-danger-text: #9f1239;
+      --btn-danger-border: #f3a6b2;
+
+      --btn-theme-bg: #243347;
+      --btn-theme-hover: #1a2636;
+      --btn-theme-text: #eef2f7;
+      --btn-theme-border: #243347;
+
+      --badge-done-bg: #d9f3e3;
+      --badge-done-text: #14532d;
+      --badge-done-border: #7cc99b;
+
+      --badge-wait-bg: #fdefcb;
+      --badge-wait-text: #854d0e;
+      --badge-wait-border: #dfc071;
+
+      --badge-cat-bg: #dce7fa;
+      --badge-cat-text: #1e3a8a;
+
+      --chip-bg: #dfe6f0;
+      --chip-text: #1e293b;
+      --link-color: #1d4ed8;
+      --line-accent: #166534;
+      --focus-ring: #1e3a8a;
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.08);
+    }
+
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 32px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    header {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+
+    .app-header { background: var(--bg-header); border-bottom: 1px solid var(--border); }
+    .card { background: var(--bg-card); border: 1px solid var(--border); box-shadow: var(--shadow-card); }
+    .sub-box { background: var(--bg-subtle); border: 1px solid var(--border); }
+    .txt-strong { color: var(--text-strong); }
+    .txt-main { color: var(--text-main); }
+    .txt-sub { color: var(--text-sub); }
+    .txt-muted { color: var(--text-muted); }
+    .txt-link { color: var(--link-color); }
+
+    .app-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      color: var(--text-strong);
+      font-size: 16px !important;
+      transition: border-color 0.15s ease;
     }
-    header .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 18px;
-    }
-    header img {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: #fff;
-      object-fit: cover;
-    }
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 12px 12px 0;
-      max-width: 560px;
-      margin: 0 auto;
-    }
-    .tab-btn {
-      padding: 12px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 15px;
-      border-radius: 12px;
-      cursor: pointer;
-    }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    main {
-      max-width: 560px;
-      margin: 0 auto;
-      padding: 12px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-      margin-bottom: 12px;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    input[type="text"], input[type="date"], select {
-      width: 100%;
-      padding: 12px;
-      font-size: 16px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 12px;
-      background: #fff;
-    }
-    .dropzone {
-      border: 2px dashed #93c5fd;
-      background: #eff6ff;
-      border-radius: 12px;
-      padding: 22px 14px;
-      text-align: center;
-      cursor: pointer;
-      margin-bottom: 12px;
-    }
-    .dropzone strong { display: block; color: var(--primary); font-size: 16px; margin-bottom: 4px; }
-    .dropzone span { font-size: 13px; color: var(--muted); }
-    .btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-      padding: 10px 12px;
-      font-size: 14px;
-      font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .preview-item {
-      position: relative;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #e2e8f0;
-      aspect-ratio: 1;
-    }
-    .preview-item img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .preview-item .badge {
-      position: absolute;
-      bottom: 4px;
-      left: 4px;
-      right: 4px;
-      font-size: 10px;
-      background: rgba(0,0,0,0.65);
-      color: #fff;
-      padding: 2px 4px;
-      border-radius: 4px;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .progress-wrap {
-      background: #e2e8f0;
-      border-radius: 999px;
-      height: 10px;
-      overflow: hidden;
-      margin: 10px 0 6px;
-      display: none;
-    }
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: var(--success);
-      transition: width 0.2s ease;
-    }
-    .status-text {
-      font-size: 13px;
-      color: var(--muted);
-      text-align: center;
-      min-height: 18px;
-    }
-    .history-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .history-item:last-child { border-bottom: none; }
-    .history-info { min-width: 0; flex: 1; }
-    .history-name {
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .history-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .history-link {
-      text-decoration: none;
-      background: #eff6ff;
-      color: var(--primary);
+    .app-input:focus { outline: none; border-color: var(--focus-ring); }
+    .app-input::placeholder { color: var(--text-muted); }
+
+    .file-input { color: var(--text-sub); }
+    .file-input::file-selector-button {
+      margin-right: 10px;
       padding: 8px 12px;
-      border-radius: 8px;
-      font-size: 13px;
+      border-radius: 10px;
+      border: 1px solid var(--btn-sec-border);
+      background: var(--btn-sec-bg);
+      color: var(--btn-sec-text);
       font-weight: 600;
-      flex-shrink: 0;
+      cursor: pointer;
     }
-    .hidden { display: none !important; }
-    .row-between {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
+
+    .btn-tap { min-height: 44px; touch-action: manipulation; transition: background-color 0.15s ease, transform 0.08s ease; }
+    .btn-tap:active { transform: scale(0.98); }
+    .btn-tap:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); border: 1px solid var(--btn-primary-border); }
+    .btn-primary:hover { background: var(--btn-primary-hover); }
+
+    .btn-line { background: var(--btn-line-bg); color: var(--btn-line-text); border: 1px solid transparent; }
+    .btn-line:hover { background: var(--btn-line-hover); }
+
+    .btn-sheet { background: var(--btn-sheet-bg); color: var(--btn-sheet-text); border: 1px solid transparent; }
+    .btn-sheet:hover { background: var(--btn-sheet-hover); }
+
+    .btn-scan { background: var(--btn-scan-bg); color: var(--btn-scan-text); border: 1px solid var(--btn-scan-border); }
+    .btn-scan:hover { background: var(--btn-scan-hover); }
+
+    .btn-sec { background: var(--btn-sec-bg); color: var(--btn-sec-text); border: 1px solid var(--btn-sec-border); }
+    .btn-sec:hover { background: var(--btn-sec-hover); }
+
+    .btn-danger { background: var(--btn-danger-bg); color: var(--btn-danger-text); border: 1px solid var(--btn-danger-border); }
+
+    .btn-theme { background: var(--btn-theme-bg); color: var(--btn-theme-text); border: 1px solid var(--btn-theme-border); }
+    .btn-theme:hover { background: var(--btn-theme-hover); }
+
+    .tab-btn { background: var(--btn-sec-bg); color: var(--btn-sec-text); border: 1px solid var(--btn-sec-border); }
+    .tab-btn.tab-active { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-border); }
+
+    .badge-done { background: var(--badge-done-bg); color: var(--badge-done-text); border: 1px solid var(--badge-done-border); }
+    .badge-wait { background: var(--badge-wait-bg); color: var(--badge-wait-text); border: 1px solid var(--badge-wait-border); }
+    .badge-cat  { background: var(--badge-cat-bg); color: var(--badge-cat-text); }
+    .chip-order { background: var(--chip-bg); color: var(--chip-text); }
+
+    .progress-track { background: var(--progress-track); }
+    .progress-fill { background: var(--progress-fill); }
+    .swal2-input, .swal2-textarea {
+      background: var(--bg-input) !important;
+      color: var(--text-strong) !important;
+      border: 1px solid var(--border-strong) !important;
+      font-size: 16px !important;
     }
+    .swal2-input::placeholder { color: var(--text-muted) !important; }
+    .swal2-html-container, .swal2-input-label { color: var(--text-main) !important; }
+    .swal2-popup { border: 1px solid var(--border); }
   </style>
 </head>
-<body>
-
-<header>
-  <div class="brand">
-    <img src="7266.png" alt="7266" onerror="this.style.display='none'" />
-    <span>7266 Upload Nhanh</span>
-  </div>
-  <span style="font-size:12px;opacity:.9;">Không lưu Sheet</span>
-</header>
-
-<div class="tabs">
-  <button class="tab-btn active" id="tabUploadBtn" onclick="switchTab('upload')">Up Ảnh</button>
-  <button class="tab-btn" id="tabHistoryBtn" onclick="switchTab('history')">Lịch sử (31 ngày)</button>
-</div>
-
-<main>
-  <!-- TAB UP ẢNH -->
-  <section id="tabUpload">
-    <div class="card">
-      <label for="uploader">Tên nhân viên / Ghi chú</label>
-      <input type="text" id="uploader" placeholder="VD: Thiên - TV, Tủ lạnh..." />
-
-      <label for="folderDate">Ngày lưu thư mục</label>
-      <input type="date" id="folderDate" />
-
-      <input type="file" id="fileInput" accept="image/*" multiple class="hidden" />
-      <div class="dropzone" onclick="document.getElementById('fileInput').click()">
-        <strong>Chọn / Chụp ảnh nhanh</strong>
-        <span>Tự động nén siêu nhẹ để tải lên tức thì</span>
+<body class="min-h-screen overflow-x-hidden pb-12">
+  <!-- HEADER -->
+  <header class="app-header sticky top-0 z-30 backdrop-blur px-3 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0" id="statusDot"></span>
+          <h1 class="font-bold text-base sm:text-lg truncate txt-strong">7266 • Cổng Báo Cáo</h1>
+        </div>
+        <p class="text-xs truncate txt-sub" id="storeSubtitle">ĐMX 7266 Hòa Hiệp Trung</p>
       </div>
-
-      <div id="previewGrid" class="preview-grid"></div>
-
-      <button class="btn" id="uploadBtn" onclick="startUpload()">Tải lên ngay</button>
-
-      <div class="progress-wrap" id="progressWrap">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
-      <div class="status-text" id="statusText"></div>
-    </div>
-  </section>
-
-  <!-- TAB LỊCH SỬ 31 NGÀY -->
-  <section id="tabHistory" class="hidden">
-    <div class="card">
-      <div class="row-between">
-        <strong>Lịch sử 31 ngày gần nhất</strong>
-        <button class="btn-outline" onclick="loadHistory(true)">Làm mới</button>
-      </div>
-      <input type="text" id="searchHistory" placeholder="Tìm theo tên hoặc ngày (YYYY-MM-DD)..." oninput="renderHistory()" />
-      <div id="historyList">
-        <div class="status-text">Đang tải lịch sử...</div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="toggleTheme()" id="themeBtn" title="Đổi giao diện Sáng / Tối" class="btn-theme h-10 px-2.5 rounded-lg text-xs font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-sun" id="themeIcon"></i><span id="themeLabel">Sáng</span>
+        </button>
+        <button onclick="refreshAll(true)" title="Tải lại" class="btn-sec w-10 h-10 rounded-lg flex items-center justify-center"><i class="fa-solid fa-rotate"></i></button>
+        <button onclick="openConfigModal()" id="cfgBtn" title="Cấu hình kết nối" class="hidden btn-sec w-10 h-10 rounded-lg flex items-center justify-center"><i class="fa-solid fa-plug"></i></button>
+        <button onclick="toggleAdminAuth()" id="adminBtn" title="Quản trị" class="btn-sec w-10 h-10 rounded-lg flex items-center justify-center"><i class="fa-solid fa-lock"></i></button>
       </div>
     </div>
-  </section>
-</main>
+    <!-- NAV TABS -->
+    <nav class="max-w-3xl mx-auto grid grid-cols-4 gap-1.5 mt-2">
+      <button onclick="switchTab('reports')" data-tab="reports" class="tab-btn tab-active btn-tap rounded-lg text-xs sm:text-sm font-semibold px-1 flex items-center justify-center gap-1"><i class="fa-solid fa-cloud-arrow-up"></i><span>Báo cáo</span></button>
+      <button onclick="switchTab('line')" data-tab="line" class="tab-btn btn-tap rounded-lg text-xs sm:text-sm font-semibold px-1 flex items-center justify-center gap-1"><i class="fa-brands fa-line" style="color:var(--line-accent)" id="lineTabIcon"></i><span>Gửi Line</span></button>
+      <button onclick="switchTab('logs')" data-tab="logs" class="tab-btn btn-tap rounded-lg text-xs sm:text-sm font-semibold px-1 flex items-center justify-center gap-1"><i class="fa-solid fa-clock-rotate-left"></i><span>Lịch sử 31d</span></button>
+      <button onclick="switchTab('admin')" data-tab="admin" class="tab-btn btn-tap rounded-lg text-xs sm:text-sm font-semibold px-1 flex items-center justify-center gap-1"><i class="fa-solid fa-sliders"></i><span>Quản trị</span></button>
+    </nav>
+  </header>
 
-<script>
-  // DÁN LINK WEB APP GOOGLE APPS SCRIPT (/exec) VÀO ĐÂY
-  const GAS_URL = "https://script.google.com/macros/s/AKfycbybyC9UdxoxL6wb-Jsyc6Ec_0LXCi8dOimmgUnqypMRgjFW2g6ktgjsMVWa9tUAdmUB/exec";
+  <main class="max-w-3xl mx-auto px-3 pt-3 space-y-3">
+    <!-- PROGRESS & DATE BANNER -->
+    <section class="card rounded-2xl p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2 text-sm mb-1">
+            <span class="font-bold txt-strong truncate" id="progressLabel">Tiến độ ngày --/--/----</span>
+            <span class="font-bold shrink-0" style="color:var(--progress-fill)" id="progressRatio">0/0</span>
+          </div>
+          <div class="w-full h-2.5 progress-track rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full progress-fill transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+        <input type="date" id="datePicker" class="app-input rounded-xl px-2.5 py-1.5 h-10 w-[144px] shrink-0 font-semibold" />
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="scanDriveLive()" id="scanBtn" class="btn-scan btn-tap rounded-xl text-xs sm:text-sm font-bold px-2 flex items-center justify-center gap-1.5"><i class="fa-solid fa-magnifying-glass"></i><span>Quét Drive</span></button>
+        <button onclick="exportSheetNow()" id="exportBtn" class="btn-sheet btn-tap rounded-xl text-xs sm:text-sm font-bold px-2 flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-excel"></i><span>Xuất Sheet</span></button>
+        <button onclick="copyLineQuick()" class="btn-line btn-tap rounded-xl text-xs sm:text-sm font-bold px-2 flex items-center justify-center gap-1.5"><i class="fa-brands fa-line"></i><span>Copy Line</span></button>
+      </div>
+    </section>
 
-  const HISTORY_CACHE_KEY = "dmx7266_history_31d";
-  const MAX_DAYS = 31;
-  const MAX_WIDTH = 1280;
-  const JPEG_QUALITY = 0.72;
-  const CONCURRENCY = 3;
+    <!-- UPLOADER QUICK BUTTONS (MẶC ĐỊNH: THIÊN, TÂM + LƯU ĐĂNG NHẬP SAU) -->
+    <section id="uploaderBar" class="card rounded-2xl p-3 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <label for="uploaderInput" class="text-sm font-semibold txt-strong flex items-center gap-1.5">
+          <i class="fa-solid fa-user txt-link"></i><span>Người tải báo cáo</span>
+        </label>
+        <span id="uploaderSavedBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full chip-order">Chưa chọn</span>
+      </div>
+      <div id="uploaderBtns" class="flex flex-wrap gap-2"></div>
+      <div class="flex gap-2">
+        <input id="uploaderInput" type="text" placeholder="Hoặc nhập tên khác..." class="app-input flex-1 min-w-0 rounded-xl px-3 py-2 h-11" />
+        <button onclick="saveCustomUploader()" class="btn-sec btn-tap px-4 rounded-xl text-sm font-bold shrink-0">Lưu tên</button>
+      </div>
+    </section>
 
-  let selectedFiles = [];
-  let historyData = [];
+    <!-- TAB: REPORTS -->
+    <section id="tab-reports" class="space-y-3"></section>
 
-  // Khởi tạo ngày hôm nay
-  (function init() {
-    const now = new Date();
-    const tzOffset = now.getTimezoneOffset() * 60000;
-    const localISO = new Date(now - tzOffset).toISOString().slice(0, 10);
-    document.getElementById("folderDate").value = localISO;
+    <!-- TAB: LINE SUMMARY -->
+    <section id="tab-line" class="hidden space-y-3">
+      <div class="card rounded-2xl p-3.5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold txt-strong flex items-center gap-2"><i class="fa-brands fa-line text-xl" style="color:var(--line-accent)"></i>Tổng hợp gửi Line</h2>
+            <p class="text-xs txt-sub">Có dấu * trước từng hạng mục, tự đính kèm link Drive đã up ảnh và trạng thái hoàn tất.</p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full chip-order" id="scanStamp">Chưa quét Drive</span>
+        </div>
 
-    const savedName = localStorage.getItem("dmx7266_uploader") || "";
-    document.getElementById("uploader").value = savedName;
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm txt-main">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="optOnlyDone" onchange="renderLineSummary()" class="w-4 h-4 accent-emerald-600" />
+            <span>Chỉ hiện mục đã hoàn tất</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="optShowMeta" checked onchange="renderLineSummary()" class="w-4 h-4 accent-emerald-600" />
+            <span>Kèm người gửi & giờ</span>
+          </label>
+        </div>
 
-    try {
-      const cached = JSON.parse(localStorage.getItem(HISTORY_CACHE_KEY) || "[]");
-      historyData = filterLast31Days(cached);
-    } catch (_) {}
-  })();
+        <textarea id="lineOutput" rows="13" class="app-input w-full rounded-xl p-3 leading-relaxed"></textarea>
 
-  function switchTab(tab) {
-    const isUpload = tab === "upload";
-    document.getElementById("tabUpload").classList.toggle("hidden", !isUpload);
-    document.getElementById("tabHistory").classList.toggle("hidden", isUpload);
-    document.getElementById("tabUploadBtn").classList.toggle("active", isUpload);
-    document.getElementById("tabHistoryBtn").classList.toggle("active", !isUpload);
-    if (!isUpload) {
-      renderHistory();
-      loadHistory(false);
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="scanDriveLive()" class="btn-scan btn-tap rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-rotate"></i><span>Quét Drive</span></button>
+          <button onclick="renderLineSummary()" class="btn-sec btn-tap rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Tạo lại</span></button>
+          <button onclick="exportSheetNow()" class="btn-sheet btn-tap rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-file-excel"></i><span>Xuất Sheet</span></button>
+          <button onclick="copyLineQuick()" class="btn-line btn-tap rounded-xl text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-copy"></i><span>Copy Line</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: LOGS -->
+    <section id="tab-logs" class="hidden space-y-2.5"></section>
+
+    <!-- TAB: ADMIN -->
+    <section id="tab-admin" class="hidden space-y-3"></section>
+  </main>
+
+  <script>
+    const isGas = typeof google !== 'undefined' && google.script && google.script.run;
+    const DEFAULT_UPLOADERS = ['Thiên', 'Tâm'];
+    const LS_UPLOADER = 'dmx7266_uploader';
+    const LS_UPLOADER_CUSTOM = 'dmx7266_uploader_custom';
+    const LS_THEME = 'dmx7266_theme';
+
+    const state = {
+      dateKey: localTodayKey(),
+      links: [],
+      logs: [],
+      driveScan: {},
+      scannedAt: '',
+      sheetUrl: '',
+      archiveCount: 0,
+      adminPin: sessionStorage.getItem('dmx7266_pin') || '',
+      apiUrl: localStorage.getItem('dmx7266_api_url') || '',
+      theme: localStorage.getItem(LS_THEME) || 'dark',
+      uploader: localStorage.getItem(LS_UPLOADER) || '',
+      customUploaders: loadCustomUploaders(),
+      activeTab: 'reports',
+      selectedSub: {},
+      pinConfigured: true
+    };
+
+    function loadCustomUploaders() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(LS_UPLOADER_CUSTOM) || '[]');
+        return Array.isArray(arr) ? arr.map(x => String(x || '').trim()).filter(Boolean) : [];
+      } catch (e) { return []; }
     }
-  }
 
-  document.getElementById("fileInput").addEventListener("change", function (e) {
-    selectedFiles = Array.from(e.target.files || []);
-    const grid = document.getElementById("previewGrid");
-    grid.innerHTML = "";
-    selectedFiles.forEach((file) => {
-      const url = URL.createObjectURL(file);
-      const item = document.createElement("div");
-      item.className = "preview-item";
-      item.innerHTML = `<img src="${url}" /><div class="badge">${(file.size/1024/1024).toFixed(1)} MB</div>`;
-      grid.appendChild(item);
-    });
-    document.getElementById("statusText").textContent = selectedFiles.length
-      ? `Đã chọn ${selectedFiles.length} ảnh`
-      : "";
-  });
+    function localTodayKey() {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    }
 
-  // Nén ảnh ngay trên điện thoại bằng Canvas (giúp up nhanh gấp 5-10 lần)
-  function compressImage(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = () => {
-          let w = img.width;
-          let h = img.height;
-          if (w > MAX_WIDTH) {
-            h = Math.round((h * MAX_WIDTH) / w);
-            w = MAX_WIDTH;
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL("image/jpeg", JPEG_QUALITY);
-          const base64 = dataUrl.split(",")[1];
-          resolve(base64);
-        };
-        img.onerror = reject;
-        img.src = ev.target.result;
+    function fmtVN(dk) {
+      if (!dk || dk.indexOf('-') < 0) return dk || '';
+      const p = dk.split('-');
+      return p[2] + '/' + p[1] + '/' + p[0];
+    }
+
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function swalTheme() {
+      const isLight = state.theme === 'light';
+      return {
+        background: isLight ? '#f4f6fa' : '#131d31',
+        color: isLight ? '#0f172a' : '#eef2f7',
+        confirmButtonColor: isLight ? '#1e3a8a' : '#1d4ed8',
+        cancelButtonColor: isLight ? '#64748b' : '#334155'
       };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  async function uploadSingle(file, index, folderDate, uploader) {
-    const base64 = await compressImage(file);
-    const timeStr = new Date().toTimeString().slice(0, 8).replace(/:/g, "");
-    const safeUploader = (uploader || "NV").replace(/[^a-zA-Z0-9À-ỹ_\- ]/g, "").trim().replace(/\s+/g, "_");
-    const fileName = `${folderDate}_${timeStr}_${safeUploader}_${index + 1}.jpg`;
-
-    const res = await fetch(GAS_URL, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        action: "upload",
-        folderDate,
-        fileName,
-        mimeType: "image/jpeg",
-        base64,
-        uploader: uploader || "NV"
-      })
-    });
-    const data = await res.json();
-    if (!data.ok) throw new Error(data.error || "Lỗi tải lên");
-    return data;
-  }
-
-  async function startUpload() {
-    if (!GAS_URL || GAS_URL.includes("DAN_LINK_WEB_APP")) {
-      alert("Vui lòng dán link Web App GAS_URL vào file index.html trước khi dùng.");
-      return;
-    }
-    if (!selectedFiles.length) {
-      alert("Vui lòng chọn ít nhất 1 ảnh.");
-      return;
     }
 
-    const uploader = document.getElementById("uploader").value.trim();
-    const folderDate = document.getElementById("folderDate").value;
-    localStorage.setItem("dmx7266_uploader", uploader);
+    /* ==================== THEME (DARK DEFAULT + ANTI-GLARE LIGHT) ==================== */
+    function applyTheme(t) {
+      state.theme = t === 'light' ? 'light' : 'dark';
+      document.body.classList.toggle('light', state.theme === 'light');
+      localStorage.setItem(LS_THEME, state.theme);
+      const icon = document.getElementById('themeIcon');
+      const label = document.getElementById('themeLabel');
+      if (state.theme === 'light') {
+        icon.className = 'fa-solid fa-moon';
+        label.textContent = 'Tối';
+      } else {
+        icon.className = 'fa-solid fa-sun';
+        label.textContent = 'Sáng';
+      }
+      updateLineTabIcon();
+    }
 
-    const btn = document.getElementById("uploadBtn");
-    const wrap = document.getElementById("progressWrap");
-    const bar = document.getElementById("progressBar");
-    const status = document.getElementById("statusText");
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
 
-    btn.disabled = true;
-    wrap.style.display = "block";
-    bar.style.width = "0%";
+    function updateLineTabIcon() {
+      const ic = document.getElementById('lineTabIcon');
+      if (!ic) return;
+      ic.style.color = state.activeTab === 'line' ? 'var(--btn-primary-text)' : 'var(--line-accent)';
+    }
 
-    let done = 0;
-    let failed = 0;
-    const total = selectedFiles.length;
-    const newlyUploaded = [];
+    /* ==================== UPLOADER (THIÊN, TÂM + PERSIST) ==================== */
+    function getAllUploaders() {
+      const seen = {};
+      const out = [];
+      DEFAULT_UPLOADERS.concat(state.customUploaders).forEach(n => {
+        const clean = String(n || '').trim();
+        if (!clean) return;
+        const k = clean.toLowerCase();
+        if (!seen[k]) { seen[k] = true; out.push({ name: clean, isDefault: DEFAULT_UPLOADERS.some(d => d.toLowerCase() === k) }); }
+      });
+      return out;
+    }
 
-    const queue = selectedFiles.map((file, idx) => ({ file, idx }));
-    async function worker() {
-      while (queue.length) {
-        const { file, idx } = queue.shift();
-        try {
-          const result = await uploadSingle(file, idx, folderDate, uploader);
-          newlyUploaded.unshift({
-            name: result.fileName,
-            url: result.fileUrl,
-            date: folderDate,
-            time: result.uploadedAt || new Date().toLocaleString("vi-VN"),
-            uploader: uploader || "NV"
-          });
-        } catch (err) {
-          failed++;
-          console.error(err);
-        } finally {
-          done++;
-          bar.style.width = Math.round((done / total) * 100) + "%";
-          status.textContent = `Đang tải: ${done}/${total} ảnh${failed ? ` (lỗi ${failed})` : ""}`;
+    function setUploader(name, persistCustom = false) {
+      const clean = String(name || '').trim();
+      state.uploader = clean;
+      if (clean) localStorage.setItem(LS_UPLOADER, clean);
+      else localStorage.removeItem(LS_UPLOADER);
+      const inp = document.getElementById('uploaderInput');
+      if (inp) inp.value = clean;
+
+      if (clean && persistCustom) {
+        const isDef = DEFAULT_UPLOADERS.some(d => d.toLowerCase() === clean.toLowerCase());
+        const exists = state.customUploaders.some(c => c.toLowerCase() === clean.toLowerCase());
+        if (!isDef && !exists) {
+          state.customUploaders.push(clean);
+          localStorage.setItem(LS_UPLOADER_CUSTOM, JSON.stringify(state.customUploaders));
+        }
+      }
+      renderUploaderBar();
+    }
+
+    function saveCustomUploader() {
+      const val = (document.getElementById('uploaderInput')?.value || '').trim();
+      if (!val) return toast('warning', 'Vui lòng nhập tên người tải!');
+      setUploader(val, true);
+      toast('success', 'Đã lưu người tải: ' + val);
+    }
+
+    function removeCustomUploader(name) {
+      state.customUploaders = state.customUploaders.filter(c => c.toLowerCase() !== name.toLowerCase());
+      localStorage.setItem(LS_UPLOADER_CUSTOM, JSON.stringify(state.customUploaders));
+      if (state.uploader.toLowerCase() === name.toLowerCase()) setUploader('', false);
+      else renderUploaderBar();
+    }
+
+    function getUploader() {
+      const inpVal = (document.getElementById('uploaderInput')?.value || '').trim();
+      const chosen = inpVal || state.uploader;
+      if (chosen) setUploader(chosen, true);
+      return chosen;
+    }
+
+    function renderUploaderBar() {
+      const wrap = document.getElementById('uploaderBtns');
+      const badge = document.getElementById('uploaderSavedBadge');
+      if (!wrap) return;
+      const list = getAllUploaders();
+      const curLow = (state.uploader || '').toLowerCase();
+      wrap.innerHTML = list.map(u => {
+        const on = curLow && u.name.toLowerCase() === curLow;
+        if (u.isDefault) {
+          return `<button type="button" data-name="${esc(u.name)}" onclick="setUploader(this.dataset.name,false)" class="btn-tap ${on ? 'btn-primary' : 'btn-sec'} px-5 rounded-xl text-sm font-bold flex items-center gap-1.5">
+            ${on ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-regular fa-user"></i>'}<span>${esc(u.name)}</span>
+          </button>`;
+        }
+        return `<div class="inline-flex items-stretch rounded-xl overflow-hidden ${on ? 'btn-primary' : 'btn-sec'}">
+          <button type="button" data-name="${esc(u.name)}" onclick="setUploader(this.dataset.name,false)" class="btn-tap pl-4 pr-2.5 text-sm font-bold flex items-center gap-1.5">
+            ${on ? '<i class="fa-solid fa-check"></i>' : '<i class="fa-regular fa-user"></i>'}<span>${esc(u.name)}</span>
+          </button>
+          <button type="button" data-rm="${esc(u.name)}" onclick="removeCustomUploader(this.dataset.rm)" title="Xóa tên này" class="btn-tap pl-1 pr-3 text-xs opacity-80 hover:opacity-100 flex items-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>`;
+      }).join('');
+      if (badge) {
+        if (state.uploader) {
+          badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full badge-done';
+          badge.textContent = 'Đã lưu: ' + state.uploader;
+        } else {
+          badge.className = 'text-[11px] font-semibold px-2.5 py-0.5 rounded-full badge-wait';
+          badge.textContent = 'Chưa chọn';
         }
       }
     }
 
-    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, total) }, worker));
-
-    // Cập nhật cache lịch sử 31 ngày ngay lập tức
-    historyData = filterLast31Days([...newlyUploaded, ...historyData]);
-    localStorage.setItem(HISTORY_CACHE_KEY, JSON.stringify(historyData));
-
-    status.textContent = failed
-      ? `Hoàn tất: ${total - failed}/${total} ảnh thành công (${failed} lỗi).`
-      : `Xong nhanh! Đã tải lên ${total}/${total} ảnh.`;
-
-    selectedFiles = [];
-    document.getElementById("fileInput").value = "";
-    document.getElementById("previewGrid").innerHTML = "";
-    btn.disabled = false;
-  }
-
-  function filterLast31Days(list) {
-    const cutoff = Date.now() - MAX_DAYS * 24 * 60 * 60 * 1000;
-    return (list || []).filter((item) => {
-      const d = item.date ? new Date(item.date + "T00:00:00").getTime() : Date.now();
-      return !isNaN(d) && d >= cutoff;
-    });
-  }
-
-  async function loadHistory(force) {
-    if (!GAS_URL || GAS_URL.includes("DAN_LINK_WEB_APP")) return;
-    if (!force && historyData.length && document.getElementById("historyList").dataset.loaded === "1") {
-      return;
+    /* ==================== API & HELPERS ==================== */
+    function setDot(ok) {
+      const d = document.getElementById('statusDot');
+      d.className = 'w-2.5 h-2.5 rounded-full shrink-0 ' + (ok ? 'bg-emerald-500' : 'bg-rose-500');
     }
-    const listEl = document.getElementById("historyList");
-    if (!historyData.length) {
-      listEl.innerHTML = `<div class="status-text">Đang tải lịch sử từ Drive...</div>`;
-    }
-    try {
-      const res = await fetch(`${GAS_URL}?action=history&days=${MAX_DAYS}`);
-      const data = await res.json();
-      if (data.ok && Array.isArray(data.items)) {
-        historyData = filterLast31Days(data.items);
-        localStorage.setItem(HISTORY_CACHE_KEY, JSON.stringify(historyData));
-        listEl.dataset.loaded = "1";
-        renderHistory();
+
+    function callApi(action, payload = {}, signal) {
+      if (isGas) {
+        return new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(res => (res && res.ok) ? resolve(res.data) : reject(new Error(res?.error || 'Lỗi máy chủ')))
+            .withFailureHandler(err => reject(new Error(err?.message || String(err))))
+            .apiDispatch(action, payload);
+        });
       }
-    } catch (err) {
-      if (!historyData.length) {
-        listEl.innerHTML = `<div class="status-text">Không tải được lịch sử. Vui lòng thử lại.</div>`;
+      if (!state.apiUrl) return Promise.reject(new Error('Chưa nhập URL Web App Google Apps Script (/exec).'));
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 45000);
+      if (signal) signal.addEventListener('abort', () => ctrl.abort(), { once: true });
+      return fetch(state.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, payload }),
+        signal: ctrl.signal
+      })
+        .then(r => r.json())
+        .then(res => { if (!res.ok) throw new Error(res.error || 'Lỗi API'); return res.data; })
+        .finally(() => clearTimeout(timer));
+    }
+
+    function toast(icon, title) {
+      const th = swalTheme();
+      Swal.fire({ toast: true, position: 'top', icon, title, showConfirmButton: false, timer: 2100, background: th.background, color: th.color });
+    }
+
+    function openConfigModal() {
+      const th = swalTheme();
+      Swal.fire({
+        title: 'Kết nối Google Apps Script',
+        input: 'url',
+        inputLabel: 'Dán URL triển khai Web App (/exec)',
+        inputValue: state.apiUrl,
+        inputPlaceholder: 'https://script.google.com/macros/s/.../exec',
+        showCancelButton: true,
+        confirmButtonText: 'Lưu & Tải dữ liệu',
+        cancelButtonText: 'Đóng',
+        ...th
+      }).then(r => {
+        if (r.isConfirmed && r.value) {
+          state.apiUrl = r.value.trim();
+          localStorage.setItem('dmx7266_api_url', state.apiUrl);
+          refreshAll(true);
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['reports', 'line', 'logs', 'admin'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('tab-active', btn.dataset.tab === tab);
+      });
+      updateLineTabIcon();
+      if (tab === 'line') renderLineSummary();
+      if (tab === 'logs') renderLogs();
+      if (tab === 'admin') renderAdmin();
+    }
+
+    async function refreshAll(force = false) {
+      try {
+        const data = await callApi('getInitData', { dateKey: state.dateKey, forceRefresh: force });
+        state.links = data.links || [];
+        state.logs = data.logs || [];
+        state.pinConfigured = data.pinConfigured !== false;
+        if (data.sheetUrl) state.sheetUrl = data.sheetUrl;
+        if (typeof data.archiveCount === 'number') state.archiveCount = data.archiveCount;
+        if (data.storeName) document.getElementById('storeSubtitle').textContent = data.storeName;
+        setDot(true);
+        renderAll();
+      } catch (err) {
+        setDot(false);
+        Swal.fire({ icon: 'error', title: 'Lỗi tải dữ liệu', text: err.message, ...swalTheme() });
       }
     }
-  }
 
-  function renderHistory() {
-    const listEl = document.getElementById("historyList");
-    const q = (document.getElementById("searchHistory").value || "").toLowerCase().trim();
-    const filtered = historyData.filter((it) =>
-      !q ||
-      (it.name || "").toLowerCase().includes(q) ||
-      (it.date || "").toLowerCase().includes(q) ||
-      (it.uploader || "").toLowerCase().includes(q)
-    );
-
-    if (!filtered.length) {
-      listEl.innerHTML = `<div class="status-text">Chưa có ảnh nào trong 31 ngày gần nhất.</div>`;
-      return;
+    async function scanDriveLive() {
+      const btn = document.getElementById('scanBtn');
+      const old = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang quét</span>';
+      try {
+        const res = await callApi('scanDrive', { dateKey: state.dateKey });
+        state.driveScan = res.results || {};
+        state.scannedAt = res.scannedAt || '';
+        document.getElementById('scanStamp').textContent = 'Quét lúc ' + state.scannedAt.split(' ').pop();
+        renderAll();
+        toast('success', 'Đã quét thực tế Drive ngày ' + fmtVN(state.dateKey));
+      } catch (err) {
+        toast('error', err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = old;
+      }
     }
 
-    listEl.innerHTML = filtered.map((it) => `
-      <div class="history-item">
-        <div class="history-info">
-          <div class="history-name">${escapeHtml(it.name || "Ảnh")}</div>
-          <div class="history-meta">${escapeHtml(it.date || "")} • ${escapeHtml(it.time || "")}</div>
+    async function exportSheetNow() {
+      const btn = document.getElementById('exportBtn');
+      const old = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang xuất</span>';
+      const thLoad = swalTheme();
+      Swal.fire({ title: 'Đang xuất ra Google Sheet...', text: 'Đang đồng bộ lưu trữ lâu dài & tổng hợp ngày.', allowOutsideClick: false, showConfirmButton: false, didOpen: () => Swal.showLoading(), background: thLoad.background, color: thLoad.color });
+      try {
+        const exporter = (document.getElementById('uploaderInput')?.value || state.uploader || '').trim();
+        if (exporter) setUploader(exporter, true);
+        const res = await callApi('exportToSheet', {
+          dateKey: state.dateKey,
+          lineSummary: buildLineText(),
+          exporter: exporter || 'Web báo cáo',
+          scanResults: state.driveScan
+        });
+        state.sheetUrl = res.archiveUrl || res.spreadsheetUrl;
+        state.archiveCount = res.totalArchiveRows || state.archiveCount;
+        if (state.activeTab === 'logs') renderLogs();
+        const th = swalTheme();
+        Swal.fire({
+          icon: 'success',
+          title: 'Đã lưu dữ liệu ra Google Sheet!',
+          html: `
+            <div class="text-sm text-left space-y-1.5 mt-2">
+              <p>• Ngày đồng bộ: <b>${esc(res.vnDate)}</b></p>
+              <p>• Thêm mới vào <b>LUU_TRU_BAO_CAO</b>: <b>${res.addedArchive}</b> dòng</p>
+              ${res.updatedArchive ? `<p>• Cập nhật dữ liệu Drive: <b>${res.updatedArchive}</b> dòng</p>` : ''}
+              <p>• Tổng dữ liệu lưu lâu dài: <b>${res.totalArchiveRows}</b> dòng</p>
+              <p>• Đã lưu tổng hợp vào tab <b>TONG_HOP_NGAY</b>.</p>
+              <div class="grid grid-cols-2 gap-2 pt-3">
+                <a href="${esc(res.archiveUrl)}" target="_blank" class="btn-sheet btn-tap rounded-xl text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-table"></i>Mở Lưu trữ</a>
+                <a href="${esc(res.summaryUrl)}" target="_blank" class="btn-primary btn-tap rounded-xl text-xs font-bold flex items-center justify-center gap-1.5"><i class="fa-solid fa-chart-simple"></i>Mở Tổng hợp</a>
+              </div>
+              <button type="button" data-url="${esc(res.archiveUrl)}" onclick="copyText(this.dataset.url,'Đã copy link Google Sheet!')" class="btn-sec btn-tap w-full rounded-xl text-xs font-bold mt-2"><i class="fa-solid fa-copy mr-1"></i>Copy link Sheet</button>
+            </div>`,
+          showConfirmButton: true,
+          confirmButtonText: 'Đóng',
+          ...th
+        });
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Lỗi xuất Sheet', text: err.message, ...swalTheme() });
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = old;
+      }
+    }
+
+    function getLinkStatus(link) {
+      const logs = state.logs.filter(l => l.linkId === link.id);
+      const scanned = state.driveScan[link.id] || [];
+      const bucket = {};
+
+      logs.forEach(l => {
+        const key = l.subFolder || '';
+        if (!bucket[key]) bucket[key] = { subFolder: key, count: 0, logCount: 0, driveCount: 0, hasLog: false, hasDrive: false, url: l.folderUrl || link.url, uploader: '', time: '', note: '' };
+        bucket[key].hasLog = true;
+        bucket[key].logCount += Number(l.uploadedCount) || 0;
+        if (l.folderUrl) bucket[key].url = l.folderUrl;
+        if (!bucket[key].uploader && l.uploader) bucket[key].uploader = l.uploader;
+        if (!bucket[key].time && l.timestamp) bucket[key].time = (l.timestamp.split(' ')[0].includes(':') ? l.timestamp.split(' ')[0] : l.timestamp.split(' ')[1] || '').slice(0, 5);
+        if (!bucket[key].note && l.note) bucket[key].note = l.note;
+      });
+
+      scanned.forEach(s => {
+        const key = s.subFolder || '';
+        if (!bucket[key]) bucket[key] = { subFolder: key, count: 0, logCount: 0, driveCount: 0, hasLog: false, hasDrive: false, url: s.folderUrl, uploader: '', time: '', note: '' };
+        bucket[key].hasDrive = true;
+        bucket[key].driveCount = Number(s.count) || 0;
+        if (s.folderUrl) bucket[key].url = s.folderUrl;
+      });
+
+      const details = Object.values(bucket).map(b => {
+        b.count = b.hasDrive ? b.driveCount : b.logCount;
+        return b;
+      }).filter(b => b.hasLog || b.driveCount > 0);
+
+      const totalPhotos = details.reduce((acc, x) => acc + x.count, 0);
+      const completed = details.length > 0;
+      const latestLog = logs[0] || null;
+      return {
+        completed,
+        totalPhotos,
+        details,
+        primaryUrl: details[0]?.url || link.url,
+        latestUploader: latestLog?.uploader || '',
+        latestTime: latestLog?.timestamp ? (latestLog.timestamp.split(' ')[0].includes(':') ? latestLog.timestamp.split(' ')[0] : latestLog.timestamp.split(' ')[1] || '').slice(0, 5) : ''
+      };
+    }
+
+    function renderAll() {
+      renderProgress();
+      renderReports();
+      renderLineSummary();
+      if (state.activeTab === 'logs') renderLogs();
+      if (state.activeTab === 'admin') renderAdmin();
+    }
+
+    function renderProgress() {
+      const actives = state.links.filter(l => l.active);
+      const done = actives.filter(l => getLinkStatus(l).completed).length;
+      const total = actives.length;
+      document.getElementById('progressLabel').textContent = 'Tiến độ ngày ' + fmtVN(state.dateKey);
+      document.getElementById('progressRatio').textContent = done + '/' + total;
+      document.getElementById('progressBar').style.width = total ? Math.round((done / total) * 100) + '%' : '0%';
+    }
+
+    function renderReports() {
+      const box = document.getElementById('tab-reports');
+      const actives = state.links.filter(l => l.active);
+      if (!actives.length) {
+        box.innerHTML = '<div class="card rounded-2xl p-6 text-center txt-sub">Chưa có hạng mục báo cáo nào đang bật. Vào tab Quản trị để thêm mới.</div>';
+        return;
+      }
+      box.innerHTML = actives.map(link => {
+        const st = getLinkStatus(link);
+        const badge = st.completed
+          ? `<span class="badge-done text-xs font-bold px-2.5 py-1 rounded-full"><i class="fa-solid fa-check mr-1"></i>Đã hoàn tất${st.totalPhotos ? ' • ' + st.totalPhotos + ' ảnh' : ''}</span>`
+          : `<span class="badge-wait text-xs font-bold px-2.5 py-1 rounded-full">Chưa hoàn tất</span>`;
+
+        const curSub = state.selectedSub[link.id] || (link.subFolders[0] || '');
+        const subHtml = (link.enableUpload && link.subFolders.length) ? `
+          <div class="space-y-1.5">
+            <div class="text-xs font-medium txt-sub">Chọn thư mục con:</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${link.subFolders.map(sf => {
+                const subDone = st.details.some(d => d.subFolder === sf);
+                const active = curSub === sf;
+                return `<button data-link="${esc(link.id)}" data-sub="${esc(sf)}" onclick="pickSub(this.dataset.link,this.dataset.sub)" class="${active ? 'btn-primary' : 'btn-sec'} px-3 py-1.5 rounded-lg text-xs font-bold min-h-[38px]">${subDone ? '<i class="fa-solid fa-check mr-1"></i>' : ''}${esc(sf)}</button>`;
+              }).join('')}
+            </div>
+          </div>` : '';
+
+        const doneLinksHtml = st.details.length ? `
+          <div class="sub-box rounded-xl p-2.5 space-y-1.5">
+            ${st.details.map(d => `
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-semibold truncate" style="color:var(--badge-done-text)">${d.subFolder ? '<b>' + esc(d.subFolder) + '</b>: ' : ''}${d.count ? d.count + ' ảnh' : 'Đã xong'}${d.uploader ? ' • ' + esc(d.uploader) : ''}</span>
+                <div class="flex items-center gap-3 shrink-0">
+                  <a href="${esc(d.url)}" target="_blank" class="txt-link font-bold hover:underline"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Mở</a>
+                  <button data-url="${esc(d.url)}" onclick="copyText(this.dataset.url,'Đã copy link báo cáo!')" class="txt-main font-semibold"><i class="fa-solid fa-copy"></i></button>
+                </div>
+              </div>`).join('')}
+          </div>` : '';
+
+        const actionArea = link.enableUpload ? `
+          <div class="space-y-2.5 pt-1">
+            ${subHtml}
+            <input type="text" id="note-${esc(link.id)}" placeholder="Ghi chú ngắn (tùy chọn)" class="app-input w-full rounded-xl px-3 py-2" />
+            <input type="file" id="files-${esc(link.id)}" accept="image/*" multiple class="file-input block w-full text-sm" />
+            <div id="prog-${esc(link.id)}" class="hidden text-xs font-semibold txt-link"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="uploadBatch('${esc(link.id)}')" id="upBtn-${esc(link.id)}" class="btn-primary btn-tap rounded-xl font-bold text-sm flex items-center justify-center gap-1.5"><i class="fa-solid fa-cloud-arrow-up"></i><span>Up ảnh</span></button>
+              <a href="${esc(st.primaryUrl)}" target="_blank" class="btn-sec btn-tap rounded-xl font-bold text-sm flex items-center justify-center gap-1.5"><i class="fa-brands fa-google-drive txt-link"></i><span>Mở Drive</span></a>
+            </div>
+          </div>` : `
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <a href="${esc(link.url)}" target="_blank" class="btn-sec btn-tap rounded-xl font-bold text-sm flex items-center justify-center gap-1.5"><i class="fa-solid fa-globe txt-link"></i><span>Mở trang</span></a>
+            <button onclick="markDone('${esc(link.id)}')" class="btn-line btn-tap rounded-xl font-bold text-sm flex items-center justify-center gap-1.5"><i class="fa-solid fa-circle-check"></i><span>${st.completed ? 'Cập nhật xong' : 'Báo hoàn tất'}</span></button>
+          </div>`;
+
+        return `
+          <article class="card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                  <span class="chip-order text-[11px] font-bold px-2 py-0.5 rounded">#${link.order}</span>
+                  <span class="badge-cat text-[11px] font-bold px-2 py-0.5 rounded">${esc(link.category)}</span>
+                </div>
+                <h3 class="font-bold txt-strong text-sm sm:text-base leading-snug">${esc(link.title)}</h3>
+              </div>
+              <div class="shrink-0">${badge}</div>
+            </div>
+            ${link.note ? `<p class="text-xs txt-sub">${esc(link.note)}</p>` : ''}
+            ${doneLinksHtml}
+            ${actionArea}
+          </article>`;
+      }).join('');
+    }
+
+    function pickSub(linkId, sf) {
+      state.selectedSub[linkId] = sf;
+      renderReports();
+    }
+
+    function compressImage(file) {
+      return new Promise(resolve => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const max = 1280;
+            let w = img.width, h = img.height;
+            if (w > max || h > max) {
+              if (w >= h) { h = Math.round(h * max / w); w = max; }
+              else { w = Math.round(w * max / h); h = max; }
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            const dataUrl = c.toDataURL('image/jpeg', 0.72);
+            resolve({ base64: dataUrl, mimeType: 'image/jpeg', fileName: file.name.replace(/\.[^.]+$/, '') + '.jpg' });
+          };
+          img.onerror = () => resolve({ base64: e.target.result, mimeType: file.type || 'image/jpeg', fileName: file.name });
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadBatch(linkId) {
+      const link = state.links.find(x => x.id === linkId);
+      if (!link) return;
+      const input = document.getElementById('files-' + linkId);
+      const files = Array.from(input?.files || []);
+      if (!files.length) return toast('warning', 'Vui lòng chọn ít nhất 1 ảnh!');
+      const uploader = getUploader();
+      if (!uploader) {
+        document.getElementById('uploaderInput').focus();
+        return toast('warning', 'Vui lòng chọn Thiên, Tâm hoặc nhập tên!');
+      }
+      const subFolder = link.subFolders.length ? (state.selectedSub[linkId] || link.subFolders[0]) : '';
+      const note = (document.getElementById('note-' + linkId)?.value || '').trim();
+      const btn = document.getElementById('upBtn-' + linkId);
+      const prog = document.getElementById('prog-' + linkId);
+      btn.disabled = true;
+      prog.classList.remove('hidden');
+      try {
+        prog.textContent = 'Đang chuẩn bị thư mục Drive ngày ' + fmtVN(state.dateKey) + '...';
+        const folder = await callApi('prepareFolder', { linkId, dateKey: state.dateKey, subFolder });
+        let okCount = 0;
+        const queue = files.map((file, idx) => ({ file, idx }));
+        const CONCURRENCY = Math.min(3, files.length);
+        async function worker() {
+          while (queue.length) {
+            const { file } = queue.shift();
+            const comp = await compressImage(file);
+            await callApi('uploadSingleImage', { folderId: folder.folderId, fileName: comp.fileName, mimeType: comp.mimeType, base64: comp.base64 });
+            okCount++;
+            prog.textContent = `Đang tải nhanh ${okCount}/${files.length} ảnh...`;
+          }
+        }
+        await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+        prog.textContent = 'Đang ghi nhận lịch sử nhanh...';
+        await callApi('recordLog', { linkId, dateKey: state.dateKey, subFolder, uploadedCount: okCount, uploader, folderUrl: folder.folderUrl, note, alsoArchive: false });
+        input.value = '';
+        if (document.getElementById('note-' + linkId)) document.getElementById('note-' + linkId).value = '';
+        await refreshAll(false);
+        Swal.fire({
+          icon: 'success',
+          title: `Đã up nhanh ${okCount} ảnh!`,
+          html: `<a href="${esc(folder.folderUrl)}" target="_blank" class="txt-link underline text-sm font-semibold">Mở thư mục Drive vừa up</a>`,
+          confirmButtonText: 'Xong',
+          ...swalTheme()
+        });
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Lỗi tải ảnh', text: err.message, ...swalTheme() });
+      } finally {
+        btn.disabled = false;
+        prog.classList.add('hidden');
+      }
+    }
+
+    async function markDone(linkId) {
+      const uploader = getUploader();
+      if (!uploader) {
+        document.getElementById('uploaderInput').focus();
+        return toast('warning', 'Vui lòng chọn Thiên, Tâm hoặc nhập tên!');
+      }
+      const { value: note, isConfirmed } = await Swal.fire({
+        title: 'Xác nhận hoàn tất',
+        input: 'text',
+        inputLabel: 'Ghi chú (có thể bỏ trống)',
+        inputPlaceholder: 'Đã hoàn tất trong ngày',
+        showCancelButton: true,
+        confirmButtonText: 'Xác nhận',
+        cancelButtonText: 'Hủy',
+        ...swalTheme()
+      });
+      if (!isConfirmed) return;
+      try {
+        await callApi('markComplete', { linkId, dateKey: state.dateKey, uploader, note: note || 'Đã hoàn tất trong ngày', alsoArchive: false });
+        await refreshAll(false);
+        toast('success', 'Đã ghi nhận & lưu vào Sheet!');
+      } catch (err) {
+        toast('error', err.message);
+      }
+    }
+
+    /* ==================== TỔNG HỢP GỬI LINE ==================== */
+    function buildLineText() {
+      const onlyDone = document.getElementById('optOnlyDone')?.checked;
+      const showMeta = document.getElementById('optShowMeta')?.checked ?? true;
+      const actives = state.links.filter(l => l.active);
+      const doneCount = actives.filter(l => getLinkStatus(l).completed).length;
+
+      const lines = [
+        `TỔNG HỢP BÁO CÁO NGÀY ${fmtVN(state.dateKey)} - ĐMX 7266`,
+        `Tiến độ hoàn tất: ${doneCount}/${actives.length} hạng mục`,
+        ''
+      ];
+
+      let emitted = 0;
+      actives.forEach(link => {
+        const st = getLinkStatus(link);
+        if (onlyDone && !st.completed) return;
+        emitted++;
+        if (st.completed) {
+          const metaParts = [];
+          if (st.totalPhotos > 0) metaParts.push(st.totalPhotos + ' ảnh');
+          if (showMeta && st.latestUploader) metaParts.push(st.latestUploader);
+          if (showMeta && st.latestTime) metaParts.push(st.latestTime);
+          const meta = metaParts.length ? ` (${metaParts.join(' - ')})` : '';
+          lines.push(`* ${link.title}: Đã hoàn tất${meta}`);
+          if (st.details.length === 1 && !st.details[0].subFolder) {
+            lines.push(`${link.enableUpload ? 'Link ảnh đã up' : 'Link báo cáo'}: ${st.details[0].url}`);
+          } else {
+            st.details.forEach(d => {
+              const label = d.subFolder ? d.subFolder : (link.enableUpload ? 'Ảnh báo cáo' : 'Link');
+              const cnt = d.count > 0 ? ` (${d.count} ảnh)` : '';
+              lines.push(`* ${label}${cnt}: ${d.url}`);
+            });
+          }
+        } else {
+          lines.push(`* ${link.title}: Chưa hoàn tất`);
+        }
+        lines.push('');
+      });
+
+      if (!emitted) lines.push('* Chưa có hạng mục nào hoàn tất trong ngày.');
+      return lines.join('\n').trim();
+    }
+
+    function renderLineSummary() {
+      const el = document.getElementById('lineOutput');
+      if (el) el.value = buildLineText();
+    }
+
+    function copyText(txt, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => toast('success', okMsg)).catch(() => fallbackCopy(txt, okMsg));
+      } else {
+        fallbackCopy(txt, okMsg);
+      }
+    }
+
+    function fallbackCopy(txt, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('success', okMsg);
+    }
+
+    function copyLineQuick() {
+      const txt = (state.activeTab === 'line' && document.getElementById('lineOutput')?.value)
+        ? document.getElementById('lineOutput').value
+        : buildLineText();
+      copyText(txt, 'Đã copy Tổng hợp gửi Line!');
+    }
+
+    /* ==================== NHẬT KÝ ==================== */
+    async function loadHistory31Days() {
+      try {
+        const res = await callApi('getHistory31Days', { days: 31 });
+        state.history31 = res.logs || [];
+        renderLogs(true);
+        toast('success', 'Đã tải lịch sử 31 ngày (' + (res.count || 0) + ' lượt)');
+      } catch (err) {
+        toast('error', err.message);
+      }
+    }
+
+    function renderLogs(show31 = false) {
+      const box = document.getElementById('tab-logs');
+      const list = show31 && Array.isArray(state.history31) ? state.history31 : state.logs;
+      const titleTxt = show31 ? 'Lịch sử 31 ngày gần nhất' : ('Nhật ký ngày ' + fmtVN(state.dateKey));
+      const headerBar = `
+        <div class="card rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-bold txt-strong text-sm">${titleTxt}</h2>
+            <p class="text-xs txt-sub">Đang hiển thị: <b>${list.length}</b> dòng • Kho lưu trữ: <b>${state.archiveCount}</b> dòng</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="loadHistory31Days()" class="btn-scan btn-tap px-3 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-clock-rotate-left"></i><span>31 ngày gần nhất</span></button>
+            ${state.sheetUrl ? `<a href="${esc(state.sheetUrl)}" target="_blank" class="btn-sec btn-tap px-3 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-table txt-link"></i><span>Mở Sheet</span></a>` : ''}
+            <button onclick="exportSheetNow()" class="btn-sheet btn-tap px-3 rounded-xl text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-file-excel"></i><span>Xuất Sheet</span></button>
+          </div>
+        </div>`;
+
+      if (!list.length) {
+        box.innerHTML = headerBar + `<div class="card rounded-2xl p-6 text-center txt-sub">Chưa có dữ liệu lịch sử.</div>`;
+        return;
+      }
+      box.innerHTML = headerBar + list.map(l => `
+        <div class="card rounded-xl p-3 flex items-start justify-between gap-2 text-sm">
+          <div class="min-w-0 space-y-0.5">
+            <div class="font-bold txt-strong truncate">${esc(l.linkTitle)}${l.subFolder ? ' • <span class="txt-link">' + esc(l.subFolder) + '</span>' : ''}</div>
+            <div class="text-xs txt-sub">${esc(l.timestamp)} • <b>${esc(l.uploader || 'Ẩn danh')}</b> • ${l.uploadedCount ? l.uploadedCount + ' ảnh' : 'Xác nhận xong'}</div>
+            ${l.note ? `<div class="text-xs txt-main">${esc(l.note)}</div>` : ''}
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            ${l.folderUrl ? `<a href="${esc(l.folderUrl)}" target="_blank" class="btn-sec px-3 py-1.5 rounded-lg text-xs font-bold">Mở</a>` : ''}
+            ${state.adminPin ? `<button onclick="removeLog(${l.rowIndex})" class="btn-danger px-2.5 py-1.5 rounded-lg text-xs"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </div>
+        </div>`).join('');
+    }
+
+    async function removeLog(rowIndex) {
+      const ok = await Swal.fire({
+        icon: 'warning',
+        title: 'Xóa dòng nhật ký này?',
+        text: 'Dòng trong LOGS sẽ xóa; bản lưu lâu dài LUU_TRU_BAO_CAO vẫn giữ nguyên.',
+        showCancelButton: true,
+        confirmButtonText: 'Xóa',
+        cancelButtonText: 'Hủy',
+        ...swalTheme()
+      });
+      if (!ok.isConfirmed) return;
+      try {
+        await callApi('deleteLog', { pin: state.adminPin, rowIndex });
+        await refreshAll(false);
+        toast('success', 'Đã xóa dòng trong LOGS.');
+      } catch (err) { toast('error', err.message); }
+    }
+
+    /* ==================== QUẢN TRỊ ==================== */
+    async function toggleAdminAuth() {
+      if (state.adminPin) {
+        state.adminPin = '';
+        sessionStorage.removeItem('dmx7266_pin');
+        document.getElementById('adminBtn').innerHTML = '<i class="fa-solid fa-lock"></i>';
+        toast('info', 'Đã đăng xuất Quản trị.');
+        renderAll();
+        return;
+      }
+      const { value: pin, isConfirmed } = await Swal.fire({
+        title: 'Đăng nhập Quản trị',
+        input: 'password',
+        inputLabel: state.pinConfigured ? 'Nhập mã PIN quản trị' : 'Chưa đặt ADMIN_PIN trong Script Properties!',
+        showCancelButton: true,
+        confirmButtonText: 'Đăng nhập',
+        cancelButtonText: 'Hủy',
+        ...swalTheme()
+      });
+      if (!isConfirmed || !pin) return;
+      try {
+        await callApi('verifyAdmin', { pin });
+        state.adminPin = pin.trim();
+        sessionStorage.setItem('dmx7266_pin', state.adminPin);
+        document.getElementById('adminBtn').innerHTML = '<i class="fa-solid fa-lock-open" style="color:var(--progress-fill)"></i>';
+        toast('success', 'Đã mở khóa Quản trị!');
+        switchTab('admin');
+      } catch (err) { toast('error', err.message); }
+    }
+
+
+    function renderAdmin() {
+      const box = document.getElementById('tab-admin');
+      if (!state.adminPin) {
+        box.innerHTML = `
+          <div class="card rounded-2xl p-6 text-center space-y-3">
+            <i class="fa-solid fa-shield-halved text-3xl txt-sub"></i>
+            <p class="txt-sub text-sm">Khu vực thêm, sửa, xóa link báo cáo dành cho Quản trị viên.</p>
+            <button onclick="toggleAdminAuth()" class="btn-primary btn-tap px-5 rounded-xl font-bold">Mở khóa bằng PIN</button>
+          </div>`;
+        return;
+      }
+      box.innerHTML = `
+        <div class="card rounded-2xl p-3.5 flex flex-wrap gap-2 items-center justify-between">
+          <h2 class="font-bold txt-strong"><i class="fa-solid fa-sliders txt-link mr-1.5"></i>Quản lý danh sách link (${state.links.length})</h2>
+          <div class="flex gap-2">
+            <button onclick="openLinkForm()" class="btn-line btn-tap px-3 rounded-xl text-sm font-bold"><i class="fa-solid fa-plus mr-1"></i>Thêm link</button>
+            <button onclick="openChangePin()" class="btn-sec btn-tap px-3 rounded-xl text-sm font-bold">Đổi PIN</button>
+          </div>
         </div>
-        <a class="history-link" href="${escapeHtml(it.url || "#")}" target="_blank" rel="noopener">Mở ảnh</a>
-      </div>
-    `).join("");
-  }
+        <div class="space-y-2">
+          ${state.links.map(l => `
+            <div class="card rounded-xl p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-bold txt-strong truncate">#${l.order} ${esc(l.title)} ${l.active ? '' : '<span class="text-xs text-rose-500">(Ẩn)</span>'}</div>
+                <div class="text-xs txt-sub truncate">${esc(l.category)} • ${l.enableUpload ? 'Up ảnh Drive' : 'Link web'}${l.subFolders.length ? ' • ' + l.subFolders.length + ' thư mục con' : ''}</div>
+              </div>
+              <div class="flex gap-1.5 shrink-0">
+                <button data-id="${esc(l.id)}" onclick="openLinkForm(this.dataset.id)" class="btn-sec w-10 h-10 rounded-lg txt-link"><i class="fa-solid fa-pen"></i></button>
+                <button data-id="${esc(l.id)}" onclick="removeLink(this.dataset.id)" class="btn-danger w-10 h-10 rounded-lg"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[c]));
-  }
-</script>
+    async function openLinkForm(linkId) {
+      const ex = state.links.find(x => x.id === linkId) || { order: state.links.length + 1, title:'', url:'', note:'', category:'Báo cáo Drive', enableUpload:true, subFolders:[], dateFormat:'dd.MM.yyyy', active:true, autoMonth:false };
+      const { value: link, isConfirmed } = await Swal.fire({
+        title: linkId ? 'Sửa hạng mục' : 'Thêm hạng mục mới',
+        width: 520,
+        html: `
+          <div class="text-left space-y-2 text-sm">
+            <input id="fTitle" class="app-input w-full rounded-lg px-3 py-2" placeholder="Tên hạng mục" value="${esc(ex.title)}" />
+            <input id="fUrl" class="app-input w-full rounded-lg px-3 py-2" placeholder="URL thư mục Drive hoặc Web" value="${esc(ex.url)}" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="fOrder" type="number" class="app-input rounded-lg px-3 py-2" placeholder="Thứ tự" value="${ex.order}" />
+              <input id="fCat" class="app-input rounded-lg px-3 py-2" placeholder="Nhóm" value="${esc(ex.category)}" />
+            </div>
+            <input id="fNote" class="app-input w-full rounded-lg px-3 py-2" placeholder="Ghi chú hướng dẫn" value="${esc(ex.note)}" />
+            <input id="fSubs" class="app-input w-full rounded-lg px-3 py-2" placeholder="Thư mục con (ngăn cách bằng dấu phẩy)" value="${esc((ex.subFolders || []).join(','))}" />
+            <input id="fFmt" class="app-input w-full rounded-lg px-3 py-2" placeholder="Định dạng ngày (dd.MM.yyyy)" value="${esc(ex.dateFormat || 'dd.MM.yyyy')}" />
+            <div class="flex flex-wrap gap-4 pt-1 txt-main">
+              <label class="flex items-center gap-1.5"><input id="fUp" type="checkbox" ${ex.enableUpload ? 'checked' : ''} /> Up ảnh Drive</label>
+              <label class="flex items-center gap-1.5"><input id="fMonth" type="checkbox" ${ex.autoMonth ? 'checked' : ''} /> Tự tạo Tháng MM</label>
+              <label class="flex items-center gap-1.5"><input id="fAct" type="checkbox" ${ex.active ? 'checked' : ''} /> Hiển thị</label>
+            </div>
+          </div>`,
+        showCancelButton: true,
+        confirmButtonText: 'Lưu',
+        cancelButtonText: 'Hủy',
+        ...swalTheme(),
+        preConfirm: () => {
+          const title = document.getElementById('fTitle').value.trim();
+          const url = document.getElementById('fUrl').value.trim();
+          if (!title || !url) { Swal.showValidationMessage('Vui lòng nhập Tên hạng mục và Đường link!'); return false; }
+          return {
+            id: ex.id || '',
+            title,
+            url,
+            order: Number(document.getElementById('fOrder').value) || 1,
+            category: document.getElementById('fCat').value.trim(),
+            note: document.getElementById('fNote').value.trim(),
+            subFolders: document.getElementById('fSubs').value.trim(),
+            dateFormat: document.getElementById('fFmt').value.trim() || 'dd.MM.yyyy',
+            enableUpload: document.getElementById('fUp').checked,
+            autoMonth: document.getElementById('fMonth').checked,
+            active: document.getElementById('fAct').checked
+          };
+        }
+      });
+      if (!isConfirmed) return;
+      try {
+        await callApi('saveLink', { pin: state.adminPin, link });
+        await refreshAll(true);
+        toast('success', 'Đã lưu hạng mục!');
+      } catch (err) { toast('error', err.message); }
+    }
+
+    async function removeLink(linkId) {
+      const ok = await Swal.fire({ icon: 'warning', title: 'Xóa hạng mục này?', showCancelButton: true, confirmButtonText: 'Xóa', cancelButtonText: 'Hủy', ...swalTheme() });
+      if (!ok.isConfirmed) return;
+      try {
+        await callApi('deleteLink', { pin: state.adminPin, linkId });
+        await refreshAll(true);
+        toast('success', 'Đã xóa link!');
+      } catch (err) { toast('error', err.message); }
+    }
+
+    async function openChangePin() {
+      const { value: newPin, isConfirmed } = await Swal.fire({
+        title: 'Đổi mã PIN Quản trị', input: 'password', inputPlaceholder: 'Tối thiểu 4 ký tự',
+        showCancelButton: true, confirmButtonText: 'Cập nhật', cancelButtonText: 'Hủy', ...swalTheme()
+      });
+      if (!isConfirmed || !newPin) return;
+      try {
+        await callApi('changePin', { pin: state.adminPin, newPin });
+        state.adminPin = newPin.trim();
+        sessionStorage.setItem('dmx7266_pin', state.adminPin);
+        toast('success', 'Đã đổi mã PIN!');
+      } catch (err) { toast('error', err.message); }
+    }
+
+    /* ==================== INIT ==================== */
+    (function init() {
+      applyTheme(state.theme);
+      document.getElementById('datePicker').value = state.dateKey;
+      document.getElementById('datePicker').addEventListener('change', e => {
+        state.dateKey = e.target.value || localTodayKey();
+        state.driveScan = {};
+        document.getElementById('scanStamp').textContent = 'Chưa quét Drive';
+        refreshAll(false);
+      });
+      const inp = document.getElementById('uploaderInput');
+      inp.value = state.uploader;
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveCustomUploader(); } });
+      renderUploaderBar();
+
+      if (state.adminPin) document.getElementById('adminBtn').innerHTML = '<i class="fa-solid fa-lock-open" style="color:var(--progress-fill)"></i>';
+      if (!isGas) {
+        document.getElementById('cfgBtn').classList.remove('hidden');
+        if (!state.apiUrl) { openConfigModal(); return; }
+      }
+      refreshAll(false);
+    })();
+  </script>
 </body>
 </html>
