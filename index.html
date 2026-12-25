@@ -343,6 +343,7 @@
 
   <script>
     const isGas = typeof google !== 'undefined' && google.script && google.script.run;
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbybyC9UdxoxL6wb-Jsyc6Ec_0LXCi8dOimmgUnqypMRgjFW2g6ktgjsMVWa9tUAdmUB/exec';
     const DEFAULT_UPLOADERS = ['Thiên', 'Tâm'];
     const LS_UPLOADER = 'dmx7266_uploader';
     const LS_UPLOADER_CUSTOM = 'dmx7266_uploader_custom';
@@ -357,7 +358,7 @@
       sheetUrl: '',
       archiveCount: 0,
       adminPin: sessionStorage.getItem('dmx7266_pin') || '',
-      apiUrl: localStorage.getItem('dmx7266_api_url') || '',
+      apiUrl: (localStorage.getItem('dmx7266_api_url') || DEFAULT_API_URL || '').trim(),
       theme: localStorage.getItem(LS_THEME) || 'dark',
       uploader: localStorage.getItem(LS_UPLOADER) || '',
       customUploaders: loadCustomUploaders(),
