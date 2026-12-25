@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>7266</title>
+
+  <!-- Icon & tên ngoài màn hình chính (iOS / Android) -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="7266" />
+  <meta name="application-name" content="7266" />
+  <meta name="theme-color" content="#0066cc" />
+  <link rel="apple-touch-icon" href="7266.png" />
+  <link rel="icon" type="image/png" href="7266.png" />
+
+  <style>
+    :root {
+      --primary: #0066cc;
+      --primary-dark: #004c99;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1a1f2c;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 32px;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+    header .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+    header img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #fff;
+      object-fit: cover;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 12px 0;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .tab-btn {
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    main {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="date"], select {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+    .dropzone {
+      border: 2px dashed #93c5fd;
+      background: #eff6ff;
+      border-radius: 12px;
+      padding: 22px 14px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .dropzone strong { display: block; color: var(--primary); font-size: 16px; margin-bottom: 4px; }
+    .dropzone span { font-size: 13px; color: var(--muted); }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .preview-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #e2e8f0;
+      aspect-ratio: 1;
+    }
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .preview-item .badge {
+      position: absolute;
+      bottom: 4px;
+      left: 4px;
+      right: 4px;
+      font-size: 10px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      padding: 2px 4px;
+      border-radius: 4px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .progress-wrap {
+      background: #e2e8f0;
+      border-radius: 999px;
+      height: 10px;
+      overflow: hidden;
+      margin: 10px 0 6px;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.2s ease;
+    }
+    .status-text {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      min-height: 18px;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .history-item:last-child { border-bottom: none; }
+    .history-info { min-width: 0; flex: 1; }
+    .history-name {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .history-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .history-link {
+      text-decoration: none;
+      background: #eff6ff;
+      color: var(--primary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .hidden { display: none !important; }
+    .row-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <img src="7266.png" alt="7266" onerror="this.style.display='none'" />
+    <span>7266 Upload Nhanh</span>
+  </div>
+  <span style="font-size:12px;opacity:.9;">Không lưu Sheet</span>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" id="tabUploadBtn" onclick="switchTab('upload')">Up Ảnh</button>
+  <button class="tab-btn" id="tabHistoryBtn" onclick="switchTab('history')">Lịch sử (31 ngày)</button>
+</div>
+
+<main>
+  <!-- TAB UP ẢNH -->
+  <section id="tabUpload">
+    <div class="card">
+      <label for="uploader">Tên nhân viên / Ghi chú</label>
+      <input type="text" id="uploader" placeholder="VD: Thiên - TV, Tủ lạnh..." />
+
+      <label for="folderDate">Ngày lưu thư mục</label>
+      <input type="date" id="folderDate" />
+
+      <input type="file" id="fileInput" accept="image/*" multiple class="hidden" />
+      <div class="dropzone" onclick="document.getElementById('fileInput').click()">
+        <strong>Chọn / Chụp ảnh nhanh</strong>
+        <span>Tự động nén siêu nhẹ để tải lên tức thì</span>
+      </div>
+
+      <div id="previewGrid" class="preview-grid"></div>
+
+      <button class="btn" id="uploadBtn" onclick="startUpload()">Tải lên ngay</button>
+
+      <div class="progress-wrap" id="progressWrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+      <div class="status-text" id="statusText"></div>
+    </div>
+  </section>
+
+  <!-- TAB LỊCH SỬ 31 NGÀY -->
+  <section id="tabHistory" class="hidden">
+    <div class="card">
+      <div class="row-between">
+        <strong>Lịch sử 31 ngày gần nhất</strong>
+        <button class="btn-outline" onclick="loadHistory(true)">Làm mới</button>
+      </div>
+      <input type="text" id="searchHistory" placeholder="Tìm theo tên hoặc ngày (YYYY-MM-DD)..." oninput="renderHistory()" />
+      <div id="historyList">
+        <div class="status-text">Đang tải lịch sử...</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // DÁN LINK WEB APP GOOGLE APPS SCRIPT (/exec) VÀO ĐÂY
+  const GAS_URL = "DAN_LINK_WEB_APP_CUA_BAN_VAO_DAY";
+
+  const HISTORY_CACHE_KEY = "dmx7266_history_31d";
+  const MAX_DAYS = 31;
+  const MAX_WIDTH = 1280;
+  const JPEG_QUALITY = 0.72;
+  const CONCURRENCY = 3;
+
+  let selectedFiles = [];
+  let historyData = [];
+
+  // Khởi tạo ngày hôm nay
+  (function init() {
+    const now = new Date();
+    const tzOffset = now.getTimezoneOffset() * 60000;
+    const localISO = new Date(now - tzOffset).toISOString().slice(0, 10);
+    document.getElementById("folderDate").value = localISO;
+
+    const savedName = localStorage.getItem("dmx7266_uploader") || "";
+    document.getElementById("uploader").value = savedName;
+
+    try {
+      const cached = JSON.parse(localStorage.getItem(HISTORY_CACHE_KEY) || "[]");
+      historyData = filterLast31Days(cached);
+    } catch (_) {}
+  })();
+
+  function switchTab(tab) {
+    const isUpload = tab === "upload";
+    document.getElementById("tabUpload").classList.toggle("hidden", !isUpload);
+    document.getElementById("tabHistory").classList.toggle("hidden", isUpload);
+    document.getElementById("tabUploadBtn").classList.toggle("active", isUpload);
+    document.getElementById("tabHistoryBtn").classList.toggle("active", !isUpload);
+    if (!isUpload) {
+      renderHistory();
+      loadHistory(false);
+    }
+  }
+
+  document.getElementById("fileInput").addEventListener("change", function (e) {
+    selectedFiles = Array.from(e.target.files || []);
+    const grid = document.getElementById("previewGrid");
+    grid.innerHTML = "";
+    selectedFiles.forEach((file) => {
+      const url = URL.createObjectURL(file);
+      const item = document.createElement("div");
+      item.className = "preview-item";
+      item.innerHTML = `<img src="${url}" /><div class="badge">${(file.size/1024/1024).toFixed(1)} MB</div>`;
+      grid.appendChild(item);
+    });
+    document.getElementById("statusText").textContent = selectedFiles.length
+      ? `Đã chọn ${selectedFiles.length} ảnh`
+      : "";
+  });
+
+  // Nén ảnh ngay trên điện thoại bằng Canvas (giúp up nhanh gấp 5-10 lần)
+  function compressImage(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > MAX_WIDTH) {
+            h = Math.round((h * MAX_WIDTH) / w);
+            w = MAX_WIDTH;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL("image/jpeg", JPEG_QUALITY);
+          const base64 = dataUrl.split(",")[1];
+          resolve(base64);
+        };
+        img.onerror = reject;
+        img.src = ev.target.result;
+      };
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function uploadSingle(file, index, folderDate, uploader) {
+    const base64 = await compressImage(file);
+    const timeStr = new Date().toTimeString().slice(0, 8).replace(/:/g, "");
+    const safeUploader = (uploader || "NV").replace(/[^a-zA-Z0-9À-ỹ_\- ]/g, "").trim().replace(/\s+/g, "_");
+    const fileName = `${folderDate}_${timeStr}_${safeUploader}_${index + 1}.jpg`;
+
+    const res = await fetch(GAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        action: "upload",
+        folderDate,
+        fileName,
+        mimeType: "image/jpeg",
+        base64,
+        uploader: uploader || "NV"
+      })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "Lỗi tải lên");
+    return data;
+  }
+
+  async function startUpload() {
+    if (!GAS_URL || GAS_URL.includes("DAN_LINK_WEB_APP")) {
+      alert("Vui lòng dán link Web App GAS_URL vào file index.html trước khi dùng.");
+      return;
+    }
+    if (!selectedFiles.length) {
+      alert("Vui lòng chọn ít nhất 1 ảnh.");
+      return;
+    }
+
+    const uploader = document.getElementById("uploader").value.trim();
+    const folderDate = document.getElementById("folderDate").value;
+    localStorage.setItem("dmx7266_uploader", uploader);
+
+    const btn = document.getElementById("uploadBtn");
+    const wrap = document.getElementById("progressWrap");
+    const bar = document.getElementById("progressBar");
+    const status = document.getElementById("statusText");
+
+    btn.disabled = true;
+    wrap.style.display = "block";
+    bar.style.width = "0%";
+
+    let done = 0;
+    let failed = 0;
+    const total = selectedFiles.length;
+    const newlyUploaded = [];
+
+    const queue = selectedFiles.map((file, idx) => ({ file, idx }));
+    async function worker() {
+      while (queue.length) {
+        const { file, idx } = queue.shift();
+        try {
+          const result = await uploadSingle(file, idx, folderDate, uploader);
+          newlyUploaded.unshift({
+            name: result.fileName,
+            url: result.fileUrl,
+            date: folderDate,
+            time: result.uploadedAt || new Date().toLocaleString("vi-VN"),
+            uploader: uploader || "NV"
+          });
+        } catch (err) {
+          failed++;
+          console.error(err);
+        } finally {
+          done++;
+          bar.style.width = Math.round((done / total) * 100) + "%";
+          status.textContent = `Đang tải: ${done}/${total} ảnh${failed ? ` (lỗi ${failed})` : ""}`;
+        }
+      }
+    }
+
+    await Promise.all(Array.from({ length: Math.min(CONCURRENCY, total) }, worker));
+
+    // Cập nhật cache lịch sử 31 ngày ngay lập tức
+    historyData = filterLast31Days([...newlyUploaded, ...historyData]);
+    localStorage.setItem(HISTORY_CACHE_KEY, JSON.stringify(historyData));
+
+    status.textContent = failed
+      ? `Hoàn tất: ${total - failed}/${total} ảnh thành công (${failed} lỗi).`
+      : `Xong nhanh! Đã tải lên ${total}/${total} ảnh.`;
+
+    selectedFiles = [];
+    document.getElementById("fileInput").value = "";
+    document.getElementById("previewGrid").innerHTML = "";
+    btn.disabled = false;
+  }
+
+  function filterLast31Days(list) {
+    const cutoff = Date.now() - MAX_DAYS * 24 * 60 * 60 * 1000;
+    return (list || []).filter((item) => {
+      const d = item.date ? new Date(item.date + "T00:00:00").getTime() : Date.now();
+      return !isNaN(d) && d >= cutoff;
+    });
+  }
+
+  async function loadHistory(force) {
+    if (!GAS_URL || GAS_URL.includes("DAN_LINK_WEB_APP")) return;
+    if (!force && historyData.length && document.getElementById("historyList").dataset.loaded === "1") {
+      return;
+    }
+    const listEl = document.getElementById("historyList");
+    if (!historyData.length) {
+      listEl.innerHTML = `<div class="status-text">Đang tải lịch sử từ Drive...</div>`;
+    }
+    try {
+      const res = await fetch(`${GAS_URL}?action=history&days=${MAX_DAYS}`);
+      const data = await res.json();
+      if (data.ok && Array.isArray(data.items)) {
+        historyData = filterLast31Days(data.items);
+        localStorage.setItem(HISTORY_CACHE_KEY, JSON.stringify(historyData));
+        listEl.dataset.loaded = "1";
+        renderHistory();
+      }
+    } catch (err) {
+      if (!historyData.length) {
+        listEl.innerHTML = `<div class="status-text">Không tải được lịch sử. Vui lòng thử lại.</div>`;
+      }
+    }
+  }
+
+  function renderHistory() {
+    const listEl = document.getElementById("historyList");
+    const q = (document.getElementById("searchHistory").value || "").toLowerCase().trim();
+    const filtered = historyData.filter((it) =>
+      !q ||
+      (it.name || "").toLowerCase().includes(q) ||
+      (it.date || "").toLowerCase().includes(q) ||
+      (it.uploader || "").toLowerCase().includes(q)
+    );
+
+    if (!filtered.length) {
+      listEl.innerHTML = `<div class="status-text">Chưa có ảnh nào trong 31 ngày gần nhất.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((it) => `
+      <div class="history-item">
+        <div class="history-info">
+          <div class="history-name">${escapeHtml(it.name || "Ảnh")}</div>
+          <div class="history-meta">${escapeHtml(it.date || "")} • ${escapeHtml(it.time || "")}</div>
+        </div>
+        <a class="history-link" href="${escapeHtml(it.url || "#")}" target="_blank" rel="noopener">Mở ảnh</a>
+      </div>
+    `).join("");
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+</script>
+</body>
+</html>
